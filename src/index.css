@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&family=DM+Sans:wght@300;400;500&display=swap');
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────
+   DESIGN TOKENS
+───────────────────────────────────────── */
+@theme {
+  --color-ink:     #07070d;
+  --color-surface: #0e0e1a;
+  --color-card:    #141424;
+  --color-accent:  #e91e8c;
+  --color-gold:    #c9a84c;
+  --color-light:   #f0ecff;
+  --color-muted:   #6e6e88;
+  --color-border:  #1e1e32;
+
+  --font-display: "Playfair Display", serif;
+  --font-sans:    "DM Sans", sans-serif;
+
+  --radius-card:  16px;
+  --radius-btn:   999px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #07070d;
+  }
+  body {
+    @apply font-sans antialiased;
+    background-color: var(--color-ink);
+    color: var(--color-light);
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .noise::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+  }
+  .gradient-fuchsia { background: linear-gradient(135deg, var(--color-accent) 0%, #b5006e 100%); }
+  .gradient-gold { background: linear-gradient(135deg, var(--color-gold) 0%, #e8c56d 50%, var(--color-gold) 100%); }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 font-sans font-medium transition-all duration-300;
+    background: linear-gradient(135deg, var(--color-accent), #b5006e);
+    color: white;
+    padding: 14px 32px;
+    border-radius: var(--radius-btn);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    box-shadow: 0 8px 32px rgba(233, 30, 140, 0.35);
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 40px rgba(233, 30, 140, 0.5);
+    }
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 font-sans font-medium transition-all duration-300;
+    border: 1px solid rgba(233, 30, 140, 0.4);
+    color: var(--color-accent);
+    padding: 14px 32px;
+    border-radius: var(--radius-btn);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    &:hover { background: rgba(233, 30, 140, 0.08); border-color: var(--color-accent); }
+  }
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 font-sans font-medium transition-all duration-300;
+    background: linear-gradient(135deg, var(--color-gold), #e8c56d);
+    color: var(--color-ink);
+    padding: 14px 32px;
+    border-radius: var(--radius-btn);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 600;
+    &:hover { transform: translateY(-2px); }
+  }
+  .card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    position: relative;
+    overflow: hidden;
+  }
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+  .divider-gold {
+    width: 48px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+    border-radius: 1px;
+  }
+  .input-editorial {
+    width: 100%;
+    background: var(--color-card);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    color: var(--color-light);
+    outline: none;
+    &:focus { border-color: var(--color-accent); }
+  }
+  .field-label {
+    display: block;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin-bottom: 8px;
+  }
+  .section-pad { @apply py-20 md:py-28 px-5; }
+  .glow-accent { box-shadow: 0 0 60px rgba(233, 30, 140, 0.15); }
+}
