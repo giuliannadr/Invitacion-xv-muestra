@@ -28,7 +28,8 @@ const CountdownTimer = () => {
 
   if (t.done) return (
     <div className="text-center py-4">
-      <p className="font-display italic text-2xl" style={{ color: 'var(--color-accent)' }}>
+      {/* Texto achicado en mobile (text-base) y normal en desktop (text-2xl) */}
+      <p className="font-display italic text-base md:text-2xl" style={{ color: 'var(--color-accent)' }}>
         ¡La fiesta ya comenzó! 🎉
       </p>
     </div>
